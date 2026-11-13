@@ -1,5 +1,7 @@
 # Escape APA 7. Desbloquea tu entrega
 
+**▶ Usar el recurso:** https://jgarrote89-netizen.github.io/Escape-APA-7/
+
 Sala de escape digital para practicar citas y referencias en APA 7 a partir de los errores reales que cometen los estudiantes. Pensada para estudiantes e investigadores en formación de pregrado, de cualquier carrera. Dura entre 30 y 40 minutos y funciona en el navegador, también en el celular.
 
 ## La historia
