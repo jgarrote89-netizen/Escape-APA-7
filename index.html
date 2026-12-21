@@ -347,7 +347,7 @@ const EPILOGO = {
    regla:"APA 7 reduce el nombre de pila a una inicial, así que la referencia no informa el género de quien escribe. Cuando falta información, quien lee tiende a completarla con lo que espera, y la ciencia todavía se asocia más con hombres que con mujeres (Miller et al., 2018). Por eso se ha advertido que reducir los nombres a iniciales puede hacer menos visibles a las mujeres y a las personas no binarias (Chetan, 2024).",
    pista:"Fíjate solo en lo que la referencia muestra."},
   {tipo:"mc", abierta:true, enunciado:"En la literatura académica en español es común ver apellidos unidos con guion, como Alonso-Rodríguez o Ruiz-Pérez. ¿Por qué crees que algunas personas que publican lo hacen? <span class='tag'>Para pensar</span> Elige lo que creas.",
-   opciones:["Porque APA 7 lo exige","Por estética o por norma de la revista","Para que las bases de datos internacionales no confundan el primer apellido con un segundo nombre ni borren el segundo apellido","Porque así lo exige el registro civil"], ok:2,
+   opciones:["Porque APA 7 lo exige","Por estética o por norma de la revista","Para que las bases de datos internacionales no confundan el primer apellido con un segundo nombre ni borren el segundo apellido","Porque así lo exige el registro civil"], cortos:["APA 7 lo exige","Estética o norma de la revista","Proteger el nombre en las bases de datos","Registro civil"], ok:2,
    por:{2:"Exacto. Es una medida que algunas personas toman para proteger su nombre en las bases internacionales.",0:"APA no lo exige. Pide escribir el apellido tal como aparece publicado, con guion o sin él (APA, 2021, sección 9.9). El guion es una decisión de quien publica.",
         1:"Algunas revistas tienen sus propias normas, pero la razón más común es otra. Piensa qué pasa cuando un sistema espera un solo apellido.",
         3:"El guion no viene del registro civil. Es una decisión de quien publica para proteger su nombre."},
@@ -655,18 +655,17 @@ function cierreEpilogo(){
   $('refl6').value=S.refl6||'';$('refl6').oninput=e=>{S.refl6=e.target.value;};
   window.scrollTo(0,0);
 }
-const CORTO6=["¿Puedes saber el género de «Carlino, P.»?","¿Por qué algunas personas unen sus apellidos con guion?","¿Cómo escribirías a Boaventura de Sousa Santos?"];
+const CORTO6=["Género de «Carlino, P.»:","Apellidos con guion:","Boaventura de Sousa Santos:"];
 const txt6=h=>String(h).replace(/<[^>]+>/g,'');
 function epiDatos(){
   const r=S.r6||[],K=EPILOGO.reflexion;
-  const resp=EPILOGO.items.map((it,i)=>({q:CORTO6[i],a:r[i]===undefined?'Sin respuesta':txt6(it.opciones[r[i]])}));
+  const resp=EPILOGO.items.map((it,i)=>({q:CORTO6[i],a:r[i]===undefined?'Sin respuesta':txt6((it.cortos||it.opciones)[r[i]])}));
   const marc=(S.chk6||[]).map(k=>K.opciones[k].t);
   return {resp,marc,otra:(S.refl6||'').trim()};
 }
 function epiHTML(){
   const d=epiDatos();
-  return `<div class="epires"><p class="epit">Epílogo «${EPILOGO.titulo}» (sin puntaje)</p><ol>${d.resp.map(x=>`<li>${x.q} <b>${esc(x.a)}</b></li>`).join('')}</ol>
-  <p style="margin-bottom:4px">Lo que podría borrar un formato único, según tus marcas</p><ul>${d.marc.length?d.marc.map(m=>`<li>${esc(m)}</li>`).join(''):'<li>No marcaste ninguna</li>'}${d.otra?`<li>Agregaste «${esc(d.otra)}»</li>`:''}</ul><p class="muted" style="margin:0">En las preguntas se muestra la primera respuesta elegida.</p></div>`;
+  return `<div class="epires"><p class="epit">Epílogo, sin puntaje (primera respuesta)</p><ol>${d.resp.map(x=>`<li>${x.q} <b>${esc(x.a)}</b></li>`).join('')}</ol>${d.otra?`<p style="margin:4px 0 0">Tu idea propia: «${esc(d.otra)}»</p>`:''}</div>`;
 }
 function resumenTexto(titulo,extra,prom,filas,fecha){
   const L=['Escape APA 7. Desbloquea tu entrega',`Nombre: ${S.nombre||'Sin nombre'}`,titulo+(extra?` ${extra}`:''),`Promedio: ${prom} %`,...filas];
